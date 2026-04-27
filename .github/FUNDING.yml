@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Free Your Ideas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      color: #333;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #222;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #66a6ff;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #4a8de0;
+    }
+
+    .quote {
+      margin-top: 20px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .ideas {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .idea {
+      background: #f1f1f1;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .idea-text {
+      flex: 1;
+    }
+
+    .timestamp {
+      font-size: 12px;
+      color: #777;
+      margin-top: 5px;
+    }
+
+    .delete-btn {
+      margin-left: 10px;
+      padding: 5px 10px;
+      border: none;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .delete-btn:hover {
+      background: #e04a4a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌟 Free Your Ideas</h1>
+    <p>No judgment. Just express yourself.</p>
+
+    <textarea id="ideaInput" placeholder="Write your idea here..."></textarea>
+    <br>
+    <button onclick="saveIdea()">Save Idea</button>
+
+    <div class="quote" id="quoteBox"></div>
+
+    <div class="ideas" id="ideasList"></div>
+  </div>
+
+  <script>
+    const quotes = [
+      "Your ideas are valid.",
+      "Every great invention started as a thought.",
+      "Don't be afraid to be different.",
+      "Creativity takes courage.",
+      "You are capable of amazing things.",
+      "Start where you are. Use what you have."
+    ];
+
+    function showQuote() {
+      const random = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quoteBox").innerText = random;
+    }
+
+    function saveIdea() {
+      const input = document.getElementById("ideaInput");
+      const ideaText = input.value.trim();
+
+      if (!ideaText) return;
+
+      const timestamp = new Date().toLocaleString(); // Save readable date/time
+      const idea = { text: ideaText, time: timestamp };
+
+      let ideas = JSON.parse(localStorage.getItem("ideas")) || [];
+      ideas.push(idea);
+      localStorage.setItem("ideas", JSON.stringify(ideas));
+
+      input.value = "";
+      displayIdeas();
+    }
+
+    function displayIdeas() {
+      const ideas = JSON.parse(localStorage.getItem("ideas")) || [];
+      const list = document.getElementById("ideasList");
+      list.innerHTML = "";
+
+      ideas.forEach((idea, index) => {
+        const div = document.createElement("div");
+        div.className = "idea";
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "idea-text";
+        textDiv.innerText = idea.text;
+
+        const timeDiv = document.createElement("div");
+        timeDiv.className = "timestamp";
+        timeDiv.innerText = `Added on: ${idea.time}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "delete-btn";
+        delBtn.innerText = "Delete";
+        delBtn.onclick = () => {
+          ideas.splice(index, 1);
+          localStorage.setItem("ideas", JSON.stringify(ideas));
+          displayIdeas();
+        };
+
+        const contentDiv = document.createElement("div");
+        contentDiv.appendChild(textDiv);
+        contentDiv.appendChild(timeDiv);
+
+        div.appendChild(contentDiv);
+        div.appendChild(delBtn);
+
+        list.appendChild(div);
+      });
+    }
+
+    // Load on start
+    showQuote();
+    displayIdeas();
+  </script>
+
+</body>
+</html>
+# These are supported funding model platforms
+
+github: # Replace with up to 4 GitHub Sponsors-enabled usernames e.g., [user1, user2]
+patreon: # Replace with a single Patreon username
+open_collective: # Replace with a single Open Collective username
+ko_fi: # Replace with a single Ko-fi username
+tidelift: # Replace with a single Tidelift platform-name/package-name e.g., npm/babel
+community_bridge: # Replace with a single Community Bridge project-name e.g., cloud-foundry
+liberapay: # Replace with a single Liberapay username
+issuehunt: # Replace with a single IssueHunt username
+lfx_crowdfunding: # Replace with a single LFX Crowdfunding project-name e.g., cloud-foundry
+polar: # Replace with a single Polar username
+buy_me_a_coffee: # Replace with a single Buy Me a Coffee username
+thanks_dev: # Replace with a single thanks.dev username
+custom: # Replace with up to 4 custom sponsorship URLs e.g., ['link1', 'link2']
